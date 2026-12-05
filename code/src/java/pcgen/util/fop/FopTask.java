@@ -27,11 +27,8 @@ import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 import java.util.Date;
 
-import javax.xml.transform.ErrorListener;
-import javax.xml.transform.SourceLocator;
-import javax.xml.transform.Transformer;
-import javax.xml.transform.TransformerException;
-import javax.xml.transform.TransformerFactory;
+import javax.xml.XMLConstants;
+import javax.xml.transform.*;
 import javax.xml.transform.sax.SAXResult;
 import javax.xml.transform.stream.StreamSource;
 
@@ -64,8 +61,25 @@ public final class FopTask implements Runnable
 	private static final FopFactory FOP_FACTORY = createFopFactory();
 	private static FOUserAgent userAgent;
 
-	private static final TransformerFactory TRANS_FACTORY =
-		TransformerFactory.newInstance("net.sf.saxon.TransformerFactoryImpl", null);
+
+	private static TransformerFactory transformerFactoryFactory() {
+		TransformerFactory newFactory = TransformerFactory.newInstance("net.sf.saxon.TransformerFactoryImpl", null);
+		try{
+
+			// provides some security on the parser innately
+			newFactory.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true);
+
+			// anti external doc type definitions and external stylesheets, both are relatively common vulns for exploits to abuse
+			newFactory.setAttribute(XMLConstants.ACCESS_EXTERNAL_DTD, "");
+			newFactory.setAttribute(XMLConstants.ACCESS_EXTERNAL_STYLESHEET, "");
+		} catch (TransformerConfigurationException e) {
+			throw new IllegalStateException(e);
+		}
+
+		return newFactory;
+	}
+
+	private static final TransformerFactory TRANS_FACTORY = transformerFactoryFactory();
 
 	private static FopFactory createFopFactory()
 	{
