@@ -1,0 +1,38 @@
+cat > "$HOME/exli/results/exli-gradle.init.gradle" <<'GRADLE'
+gradle.projectsEvaluated {
+    def p = gradle.rootProject
+    def homeDir = System.getenv("HOME")
+
+    def helperClasses = new File(homeDir, "exli/java/raninline/target/classes")
+    def itestJar = new File(homeDir,
+        ".m2/repository/org/inlinetest/inlinetest/1.0/inlinetest-1.0.jar")
+    def cpFile = new File(homeDir, "exli/results/raninline-classpath.txt")
+
+    if (!helperClasses.isDirectory() || !itestJar.isFile() || !cpFile.isFile()) {
+        throw new GradleException("ExLi helper or dependency files are missing.")
+    }
+
+    p.extensions.getByName("jacoco").toolVersion = "0.8.14"
+
+    def depPaths = cpFile.text.trim()
+        .split(java.io.File.pathSeparator)
+        .findAll { !it.isEmpty() }
+        .collect { new File(it) }
+
+    def helperRuntime = p.files(([helperClasses, itestJar] + depPaths))
+
+    p.tasks.named("compileJava", org.gradle.api.tasks.compile.JavaCompile).configure {
+        classpath = classpath + p.files(helperClasses, itestJar)
+        options.compilerArgs.addAll([
+            "--add-reads",
+            "pcgen=ALL-UNNAMED"
+        ])
+    }
+
+    p.tasks.withType(org.gradle.api.tasks.testing.Test).configureEach {
+        classpath = classpath + helperRuntime
+    }
+
+    println("ExLi helpers configured with JaCoCo 0.8.14.")
+}
+GRADLE

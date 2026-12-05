@@ -1,0 +1,72 @@
+python - <<'PY'
+from pathlib import Path
+import re
+
+def backup(path):
+    backup_path = path.with_name(path.name + ".before-pcgen-core")
+    if not backup_path.exists():
+        backup_path.write_text(path.read_text())
+
+# 1. Update ExLi's Maven dependencies.
+pom = Path.home() / "exli/java/raninline/pom.xml"
+backup(pom)
+text = pom.read_text()
+
+text, parser_count = re.subn(
+    r'(<artifactId>javaparser-core</artifactId>\s*<version>)[^<]+',
+    r'\g<1>3.28.2',
+    text,
+    count=1,
+)
+
+text, jacoco_count = re.subn(
+    r'(<artifactId>jacoco-maven-plugin</artifactId>\s*'
+    r'(?:<!--.*?-->\s*)?<version>)[^<]+',
+    r'\g<1>0.8.14',
+    text,
+    count=1,
+    flags=re.DOTALL,
+)
+
+if parser_count != 1 or jacoco_count != 1:
+    raise SystemExit("Expected dependency entry not found in pom.xml.")
+
+pom.write_text(text)
+
+# 2. Configure JavaParser to recognize Java 25 syntax.
+parser = Path.home() / "exli/java/raninline/src/main/java/org/raninline/Parser.java"
+backup(parser)
+text = parser.read_text()
+
+if "import com.github.javaparser.ParserConfiguration;" not in text:
+    text = text.replace(
+        "import com.github.javaparser.StaticJavaParser;",
+        "import com.github.javaparser.ParserConfiguration;\n"
+        "import com.github.javaparser.StaticJavaParser;",
+        1,
+    )
+
+block = """    static {
+        StaticJavaParser.getConfiguration()
+                .setLanguageLevel(ParserConfiguration.LanguageLevel.JAVA_25);
+    }
+"""
+
+pattern = re.compile(
+    r'static\s*\{\s*StaticJavaParser\.(?:getConfiguration|getParserConfiguration)\(\)'
+    r'\s*\.setLanguageLevel\(ParserConfiguration\.LanguageLevel\.[A-Z0-9_]+\);\s*\}',
+    re.DOTALL,
+)
+
+if pattern.search(text):
+    text = pattern.sub(block.strip(), text, count=1)
+elif "ParserConfiguration.LanguageLevel.JAVA_25" not in text:
+    marker = "public class Parser {"
+    if marker not in text:
+        raise SystemExit("Could not find Parser class declaration.")
+    text = text.replace(marker, marker + "\n\n" + block, 1)
+
+parser.write_text(text)
+
+print("JavaParser configured for Java 25; JaCoCo updated to 0.8.14.")
+PY

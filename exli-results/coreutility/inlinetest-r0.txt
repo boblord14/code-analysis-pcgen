@@ -1,0 +1,12 @@
+/home/itdocker/exli/_downloads/boblord14_code-analysis-pcgen/code/src/java/pcgen/core/utils/CoreUtility.java;472;itest("", 472).given(version,"5.13.6").checkEq(tokens,new String[] {"5", "13", "6"});
+/home/itdocker/exli/_downloads/boblord14_code-analysis-pcgen/code/src/java/pcgen/core/utils/CoreUtility.java;472;itest("", 472).given(version,"5.13.6 RC1").checkEq(tokens,new String[] {"5", "13", "6", "RC1"});
+/home/itdocker/exli/_downloads/boblord14_code-analysis-pcgen/code/src/java/pcgen/core/utils/CoreUtility.java;472;itest("", 472).given(version,"6.09.08.RC1").checkEq(tokens,new String[] {"6", "09", "08", "RC1"});
+/home/itdocker/exli/_downloads/boblord14_code-analysis-pcgen/code/src/java/pcgen/core/utils/CoreUtility.java;472;itest("", 472).given(version,"6.9.99").checkEq(tokens,new String[] {"6", "9", "99"});
+/home/itdocker/exli/_downloads/boblord14_code-analysis-pcgen/code/src/java/pcgen/core/utils/CoreUtility.java;472;itest("", 472).given(version,"6.99.99").checkEq(tokens,new String[] {"6", "99", "99"});
+/home/itdocker/exli/_downloads/boblord14_code-analysis-pcgen/code/src/java/pcgen/core/utils/CoreUtility.java;472;itest("", 472).given(version,"2.9.99").checkEq(tokens,new String[] {"2", "9", "99"});
+/home/itdocker/exli/_downloads/boblord14_code-analysis-pcgen/code/src/java/pcgen/core/utils/CoreUtility.java;472;itest("", 472).given(version,"5.13.4").checkEq(tokens,new String[] {"5", "13", "4"});
+/home/itdocker/exli/_downloads/boblord14_code-analysis-pcgen/code/src/java/pcgen/core/utils/CoreUtility.java;472;itest("", 472).given(version,"6.9.0").checkEq(tokens,new String[] {"6", "9", "0"});
+/home/itdocker/exli/_downloads/boblord14_code-analysis-pcgen/code/src/java/pcgen/core/utils/CoreUtility.java;472;itest("", 472).given(version,"6.99.0").checkEq(tokens,new String[] {"6", "99", "0"});
+/home/itdocker/exli/_downloads/boblord14_code-analysis-pcgen/code/src/java/pcgen/core/utils/CoreUtility.java;472;itest("", 472).given(version,"6.0.0").checkEq(tokens,new String[] {"6", "0", "0"});
+/home/itdocker/exli/_downloads/boblord14_code-analysis-pcgen/code/src/java/pcgen/core/utils/CoreUtility.java;472;itest("", 472).given(version,"99.0.0").checkEq(tokens,new String[] {"99", "0", "0"});
+/home/itdocker/exli/_downloads/boblord14_code-analysis-pcgen/code/src/java/pcgen/core/utils/CoreUtility.java;472;itest("", 472).given(version,"0.0.0").checkEq(tokens,new String[] {"0", "0", "0"});

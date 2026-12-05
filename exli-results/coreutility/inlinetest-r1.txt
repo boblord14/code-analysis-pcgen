@@ -1,0 +1,1 @@
+/home/itdocker/exli/_downloads/boblord14_code-analysis-pcgen/code/src/java/pcgen/core/utils/CoreUtility.java;472;itest("", 472).given(version,"5.13.6").checkEq(tokens,new String[] {"5", "13", "6"});
