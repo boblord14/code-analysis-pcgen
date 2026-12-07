@@ -25,12 +25,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: ${{ inputs.tag_name || github.ref }}
+        env:
+          TAG_NAME: ${{ inputs.tag_name || github.ref_name }}
 
       - name: Validate tag matches gradle.properties version
         run: |
-          TAG_NAME="${{ inputs.tag_name || github.ref_name }}"
           GRADLE_VERSION=$(grep '^version=' gradle.properties | head -1 | cut -d'=' -f2 | tr -d '[:space:]')
           EXPECTED_TAG="v${GRADLE_VERSION}"
 
