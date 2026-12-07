@@ -1,0 +1,48 @@
+python - <<'PY'
+from pathlib import Path
+import re
+
+p = Path.home() / "exli/python/exli/main.py"
+backup = p.with_name("main.py.before-pcgen-core")
+if not backup.exists():
+    backup.write_text(p.read_text())
+
+text = p.read_text()
+
+scope_pattern = re.compile(r'(?m)^(\s*)source_scope\s*=.*$')
+
+if scope_pattern.search(text):
+    text = scope_pattern.sub(
+        r'\1source_scope = "/code/src/java/pcgen/core/"',
+        text,
+        count=1,
+    )
+else:
+    needle = '''            full_file_paths = Util.list_java_files(
+                f"{Macros.downloads_dir}/{project_name}"
+            )
+            # find target statements
+'''
+
+    replacement = r'''            full_file_paths = Util.list_java_files(
+                f"{Macros.downloads_dir}/{project_name}"
+            )
+            # Restrict discovery to PCGen Core production source.
+            source_scope = "/code/src/java/pcgen/core/"
+            full_file_paths = [
+                file_path
+                for file_path in full_file_paths
+                if source_scope in str(file_path).replace("\\", "/")
+            ]
+            print(f"Scanning {len(full_file_paths)} Java files under pcgen/core")
+            # find target statements
+'''
+
+    if needle not in text:
+        raise SystemExit("Could not locate ExLi's source-file enumeration code.")
+
+    text = text.replace(needle, replacement, 1)
+
+p.write_text(text)
+print("ExLi target discovery is restricted to pcgen/core.")
+PY

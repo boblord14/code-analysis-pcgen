@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="pcgen.core.utils.CoreUtility_472Test" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-12-05T00:25:02.808Z" hostname="6438ecdd94b6" time="0.069">
+  <properties/>
+  <testcase name="testLine476()" classname="pcgen.core.utils.CoreUtility_472Test" time="0.033"/>
+  <testcase name="testLine477()" classname="pcgen.core.utils.CoreUtility_472Test" time="0.005"/>
+  <testcase name="testLine478()" classname="pcgen.core.utils.CoreUtility_472Test" time="0.001"/>
+  <testcase name="testLine479()" classname="pcgen.core.utils.CoreUtility_472Test" time="0.001"/>
+  <testcase name="testLine480()" classname="pcgen.core.utils.CoreUtility_472Test" time="0.001"/>
+  <testcase name="testLine481()" classname="pcgen.core.utils.CoreUtility_472Test" time="0.001"/>
+  <testcase name="testLine482()" classname="pcgen.core.utils.CoreUtility_472Test" time="0.001"/>
+  <testcase name="testLine483()" classname="pcgen.core.utils.CoreUtility_472Test" time="0.001"/>
+  <testcase name="testLine484()" classname="pcgen.core.utils.CoreUtility_472Test" time="0.001"/>
+  <testcase name="testLine485()" classname="pcgen.core.utils.CoreUtility_472Test" time="0.0"/>
+  <testcase name="testLine486()" classname="pcgen.core.utils.CoreUtility_472Test" time="0.0"/>
+  <testcase name="testLine487()" classname="pcgen.core.utils.CoreUtility_472Test" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
